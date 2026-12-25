@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#284764">
+<title>غدوتي · مواقيت الصلاة والقرآن والأذان والأذكار</title>
+<meta name="description" content="غدوتي: مواقيت الصلاة، المصحف برواية حفص، الأذان، أسماء الله الحسنى، السبحة، القبلة، وكتاب «هذه غدوتي» في تطبيق واحد لأندرويد. بلا حسابات ولا إعلانات.">
+<meta property="og:title" content="غدوتي · رفيقك اليومي للطمأنينة">
+<meta property="og:description" content="مواقيت الصلاة والقرآن والأذان والأذكار في تطبيق واحد لأندرويد.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bim24str-cell.github.io/ghadwati-pages/media/icon.png?v=40020">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png?v=40020">
+<link rel="icon" type="image/png" href="media/favicon.png?v=40020">
+
+<style>
+@font-face{font-family:'Ghadwati Plex Light';font-style:normal;font-weight:300 400;font-display:swap;src:url('media/fonts/IBMPlexSansArabic-Light.woff2?v=40020') format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('media/fonts/amiri-arabic-400-normal-D0NIBXga.woff2?v=40020') format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url('media/fonts/amiri-arabic-700-normal-D8FrblyB.woff2?v=40020') format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('media/fonts/amiri-latin-400-normal-Czk41Rjn.woff2?v=40020') format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url('media/fonts/amiri-latin-700-normal-DIjoEGk6.woff2?v=40020') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url('media/fonts/ibm-plex-sans-arabic-arabic-500-normal-C4MQITzh.woff2?v=40020') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url('media/fonts/ibm-plex-sans-arabic-arabic-600-normal-0pRdybE_.woff2?v=40020') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url('media/fonts/ibm-plex-sans-arabic-arabic-700-normal-DrtBj6UE.woff2?v=40020') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url('media/fonts/ibm-plex-sans-arabic-latin-600-normal-KrqB56Mw.woff2?v=40020') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url('media/fonts/ibm-plex-sans-arabic-latin-700-normal-BzSf6GNr.woff2?v=40020') format('woff2')}
+
+:root{--bg:#F8F5EC;--surface:#FCF9F2;--ink:#242C38;--muted:#5A6374;--green:#284764;--deep:#172d43;--gold:#AA905B;--goldl:#F0D58A;--line:#E0CDA0;--on:#F3EBD6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.85;font-size:16px;overflow-x:hidden}
+h1,h2,h3,.num{font-family:Amiri,"Noto Naskh Arabic",Georgia,serif;margin:0;line-height:1.35}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.ic{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Release UI: copy the light face for regular text; use the existing same-family emphasis faces. */
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:300 400;font-display:swap;src:url('media/fonts/IBMPlexSansArabic-Light.woff2?v=40020') format('woff2')}
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) 18px 10px;background:rgba(252,249,242,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s,box-shadow .3s}
+.bar.on{box-shadow:0 2px 14px rgba(40,71,100,.16)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#284764;font-family:Amiri,serif;font-size:23px;font-weight:700}
+.brand img{width:36px;height:36px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ecd28f,#d9b362);color:#1b2a1f;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:16px;box-shadow:0 8px 24px rgba(217,179,98,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(217,179,98,.5)}
+.btn.sm{padding:8px 18px;font-size:15px}
+.btn.ghost{background:rgba(252,249,242,.12);color:var(--on);border:1.5px solid rgba(243,235,216,.5);box-shadow:none}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:var(--on);overflow:hidden;background:radial-gradient(ellipse at 50% 18%,rgba(240,213,138,.22) 0%,rgba(240,213,138,0) 55%),linear-gradient(180deg,#365773,#284764 60%,#172d43)}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:min(34vw,260px);z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 120' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%2314273a' opacity='.8'%3E%3Cpath d='M0 120V96h60V70c0-10 10-10 10-20 0 10 10 10 10 20v26h40V90q30-52 60 0v30zM240 120V88q50-80 100 0v32zM380 120V60l6-16 6 16v60zM420 120V84q40-64 80 0v36zM520 120V70l5-14 5 14v50zM560 120V92h50V76q25-40 50 0v44h60V98h80v22z'/%3E%3C/g%3E%3C/svg%3E") center bottom/cover no-repeat}
+.hero .in{position:relative;z-index:2;padding:110px 22px 80px;max-width:760px}
+.logo{width:96px;height:96px;border-radius:24px;margin:0 auto 20px;box-shadow:0 0 0 6px rgba(240,213,138,.28),0 12px 30px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(52px,14vw,92px);font-weight:700;background:linear-gradient(180deg,#F6E3AC,#D9B362 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.3))}
+.hero p{font-size:clamp(16px,4.3vw,21px);margin:6px auto 30px;max-width:30ch;color:#E9DFC4}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.meta{margin-top:22px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:14px}
+.chip{background:rgba(252,249,242,.14);border:1px solid rgba(240,213,138,.4);color:#F3EBD6;padding:3px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+/* sections */
+section{max-width:1040px;margin:0 auto;padding:72px 20px}
+.eyebrow{color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.04em;margin-bottom:4px}
+h2{font-size:clamp(28px,6.5vw,40px);color:var(--green);margin-bottom:10px}
+h2::after{content:"";display:block;width:64px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.lead{color:var(--muted);margin:0 0 30px;max-width:60ch}
+.head{text-align:right}
+/* stats */
+.stats{max-width:1040px;margin:-48px auto 0;padding:0 20px;position:relative;z-index:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.stat .num{display:block;font-size:34px;font-weight:700;color:var(--gold);line-height:1.1}
+.stat span:last-child{font-size:14px;color:var(--muted)}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.14)}
+.card .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#F5E9C8,#EDDCAC);color:#284764;margin-bottom:12px}
+.card h3{font-size:22px;color:var(--ink);margin-bottom:4px}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+/* gallery */
+.band{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--green) 10%,transparent),transparent);max-width:none;padding-inline:0}
+.band>.head{max-width:1040px;margin:0 auto;padding:0 20px}
+.rail{position:relative}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(20px,calc((100vw - 1040px)/2 + 20px)) 28px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:0 0 min(236px,64vw);scroll-snap-align:center;text-align:center;margin:0}
+.phone{background:linear-gradient(160deg,#FCF9F2,#EFE3C2);border-radius:34px;padding:8px;box-shadow:0 18px 40px rgba(40,71,100,.22),inset 0 0 0 1.5px rgba(170,144,91,.4)}
+.phone img{width:100%;height:auto;border-radius:27px}
+.shot figcaption{font-size:14.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.nav{position:absolute;top:42%;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);display:none}
+@media (hover:hover) and (min-width:760px){.nav{display:block}}
+.nav.p{right:14px}.nav.n{left:14px}
+
+.phone img,.pic img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;touch-action:manipulation}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lb button{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;cursor:pointer}
+/* split */
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:780px){.split{grid-template-columns:1fr 1fr}.split.rev .pic{order:2}}
+.pic img{border-radius:22px;margin:0 auto;max-height:540px;width:auto;height:auto;box-shadow:0 22px 50px rgba(0,0,0,.3);border:1px solid var(--line)}
+.pic.tilt img{transform:rotate(-3deg)}
+.quote{margin:22px 0 0;padding:16px 20px;border-inline-start:4px solid var(--gold);background:var(--surface);border-radius:0 14px 14px 0;font-family:Amiri,serif;font-size:19px;line-height:1.8}
+.quote small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--muted);margin-top:4px}
+ul.tick{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+ul.tick li{padding-inline-start:30px;position:relative;color:var(--muted)}
+ul.tick li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:16px;height:16px;border-radius:50%;background:var(--gold);opacity:.9;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent)}
+/* privacy */
+.priv{display:flex;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px}
+.priv .ico{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#F5E9C8,#EDDCAC);color:#284764;flex:none}
+.priv h3{font-size:24px;color:var(--gold)}
+.priv p{margin:2px 0 0;color:var(--muted)}
+/* download */
+.dl{max-width:1040px;margin:30px auto 56px;border-radius:30px;text-align:center;color:var(--on);position:relative;overflow:hidden;background:radial-gradient(circle at 20% 0%,#365773,#284764 75%);border:1px solid rgba(240,213,138,.3);padding:64px 24px;box-shadow:0 18px 44px rgba(40,71,100,.3)}
+.dl::after{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 6l8 22 22-8-14 20 14 20-22-8-8 22-8-22-22 8 14-20L10 20l22 8z' fill='none' stroke='%23F0D58A' stroke-width='1'/%3E%3C/svg%3E")}
+.dl>*{position:relative;z-index:1}
+.dl h2{color:#F0D58A;display:inline-block}.dl h2::after{margin-inline:auto;background:linear-gradient(90deg,transparent,#F0D58A,transparent)}
+.dl p{color:#DCE4ED;margin:8px 0 26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:34px auto 0;max-width:760px;text-align:right}
+.step{background:rgba(255,253,247,.85);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:14.5px;color:var(--ink);line-height:1.7}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--goldl);color:#1b2a1f;margin-inline-end:8px;font-size:15px}
+.note{font-size:13.5px;color:#B9CFC5;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:6px 20px 40px}
+/* motion */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none;transition:none}.hero video{display:none}html{scroll-behavior:auto}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></symbol>
+<symbol id="head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/><path d="M12 7l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/></symbol>
+<symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M12 21 8 9l4-6 4 6z"/></symbol>
+<symbol id="comp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></symbol>
+</defs></svg>
+
+<div class="bar" id="bar">
+<a class="brand" href="#top"><img src="media/icon.png?v=40020" alt="">غدوتي</a>
+<a class="btn sm" href="https://github.com/bim24str-cell/ghadwati-pages/releases/download/v4.0.2/Ghadwati-4.0.2.apk" download><svg class="ic" style="width:18px;height:18px"><use href="#down"/></svg>تحميل</a>
+</div>
+
+<header class="hero" id="top">
+<div class="in">
+<img class="logo" src="media/icon.png?v=40020" alt="أيقونة تطبيق غدوتي">
+<h1>غدوتي</h1>
+<p>رفيقك اليومي للطمأنينة: مواقيت الصلاة، القرآن، الأذان، والأذكار</p>
+<div class="cta-row">
+<a class="btn" href="https://github.com/bim24str-cell/ghadwati-pages/releases/download/v4.0.2/Ghadwati-4.0.2.apk" download><svg class="ic"><use href="#down"/></svg>تحميل التطبيق</a>
+<a class="btn ghost" href="#shots">شاهد اللقطات</a>
+<a class="btn ghost" href="https://ghadwati.pages.dev/iphone/">نسخة الويب للآيفون</a>
+</div>
+<div class="meta"><span class="chip">الإصدار 4.0.2</span><span class="chip">أندرويد</span><span class="chip">52 ميغابايت</span></div>
+</div>
+</header>
+
+<div class="stats rv">
+<div class="stat"><span class="num">114</span><span>سورة كاملة</span></div>
+<div class="stat"><span class="num">165</span><span>قارئاً برواية حفص</span></div>
+<div class="stat"><span class="num">99</span><span>من أسماء الله الحسنى</span></div>
+<div class="stat"><span class="num">17</span><span>صوت أذان</span></div>
+<div class="stat"><span class="num">716</span><span>نصاً في الكتاب</span></div>
+<div class="stat"><span class="num">302</span><span>ذكراً من حصن المسلم</span></div>
+</div>
+
+<section id="features">
+<div class="head rv"><div class="eyebrow">المزايا</div><h2>كل ما تحتاجه في يومك</h2>
+<p class="lead">واجهة عربية هادئة، ويمكنك التبديل إلى الإنجليزية في أي وقت.</p></div>
+<div class="grid">
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#clock"/></svg></div><h3>مواقيت الصلاة</h3><p>عدّ تنازلي للصلاة القادمة ومواقيت اليوم كاملة، وبداية الثلث الأخير من الليل، وتعديل اختياري بالدقائق لكل صلاة، بتحديد موقعك تلقائياً أو باختيار المدينة وطريقة الحساب.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#book"/></svg></div><h3>القرآن الكريم</h3><p>المصحف كاملاً برواية حفص عن عاصم مع الترجمة الإنجليزية، واختيار السورة بدون فتح المصحف، واستئناف القراءة من الموضع المحفوظ، وعدة علامات وأدوات للانتقال إلى سورة أو آية أو جزء أو صفحة.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#head"/></svg></div><h3>استماع</h3><p>أكثر من 160 قارئاً بتشغيل كامل السور أو من آية إلى آية مع تكرار المقطع، وتظليل يتابع الآية، وأزرار تحكم في إشعار الوسائط وعلى شاشة القفل. وكل الصوتيات (القرّاء والأذان) في صفحة واحدة اسمها «الصوتيات».</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#vol"/></svg></div><h3>الأذان</h3><p>17 صوتاً (مكي، مدني، مصري، تركي…) في قائمة منسدلة مع بحث ومعاينة قبل الاختيار وتنبيه قبل الأذان، وتنبيه إقامة بعد الأذان بالدقائق التي تختارها، وإذن تنبيهات الأذان والبطارية يرشدك إليهما التطبيق ليصلك الأذان في وقته.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#mark"/></svg></div><h3>كتاب «هذه غدوتي»</h3><p>13 قسماً و716 نصاً و533 مصدراً، مع ملخص لكل قسم وبحث في الكتاب كله بدون تشكيل.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#gem"/></svg></div><h3>أسماء الله الحسنى</h3><p>99 اسماً مع المعنى وإمكانية البحث.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#shield"/></svg></div><h3>حصن المسلم</h3><p>133 باباً و302 ذكراً من الكتاب والسنة في 18 قسماً، بعدّاد يحفظ تقدمك وبحث سريع، والذكر يُنسخ أو يُشارك بضغطة.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#comp"/></svg></div><h3>السبحة والقبلة</h3><p>سبحة رقمية تحفظ عدّك تلقائياً مع سجل آخر 7 أيام، وبوصلة تدلّك على اتجاه الكعبة.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#grid"/></svg></div><h3>ودجت للشاشة الرئيسية</h3><p>مواقيت الصلاة بعدّ تنازلي حيّ وذكر اليوم، وودجت سبحة بحلقة ذهبية وعدّاد المتبقي، وكلها بثيمات التطبيق الـ16. وتعدّ التسبيح بأزرار الصوت والشاشة مفتوحة.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#gem"/></svg></div><h3>ثيماتك وخطّك</h3><p>ثيمات بين الهادئ والجريء، ولكل ثيم نسخة نهارية وليلية تتبدل تلقائياً بين الشروق والمغرب حسب مدينتك (أو تثبّت واحدة منهما)، وزر دائري يبدّل بين النهار والليل، وأكثر من 10 خطوط عربية، وخيارات لحجم الخط والتباين والحركة الهادئة.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#mark"/></svg></div><h3>بداية سهلة وتقييم</h3><p>خمس خطوات أولى تختار فيها مدينتك وتنبيهاتك وثيمك وقارئك، وتقييم بالنجوم من الرئيسية أو الإعدادات بدون تسجيل دخول.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#clock"/></svg></div><h3>تنبيه صلاة أوثق</h3><p>بطاقة تخبرك إن كان هناك ما قد يؤخر التنبيه (البطارية أو الإذن)، مع زر يفتح الإعداد مباشرة.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#book"/></svg></div><h3>مصحف بالرسم العثماني</h3><p>نص المصحف بالرسم العثماني من مشروع تنزيل (tanzil.net، رخصة CC BY 3.0)، مع تظليل ذهبي يتابع الآية أثناء الاستماع، وفواصل للأجزاء والأحزاب، وبحث وانتقال لأي سورة أو آية أو جزء أو صفحة.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#mark"/></svg></div><h3>بطاقة القرآن في الرئيسية</h3><p>اختر أي سورة من الـ114 وشغّلها أو افتحها في المصحف مباشرة، مع زر رجوع واضح في كل صفحة.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#grid"/></svg></div><h3>شارك بسهولة</h3><p>شارك الآية أو الحديث أو الدعاء نصاً بضغطة، أو بطاقة مصوّرة بإطار ذهبي باسم «هذه غدوتي» ومصدر النص، بشكل كلاسيكي أو بخط عربي مزخرف.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#gem"/></svg></div><h3>مظهر أهدأ</h3><p>غرناطة هي العائلة الافتراضية، مع زر النهار والليل الدائري وتباين أوضح للنص في صفحة أسماء الله الحسنى.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#clock"/></svg></div><h3>سنن الرواتب والوتر</h3><p>جدول واضح بصفحة المواقيت يبيّن ركعات السنن قبل كل صلاة وبعدها مع الوتر.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#mark"/></svg></div><h3>صيام التطوّع</h3><p>الاثنين والخميس والأيام البيض القادمة بالتاريخ الهجري، مع تأشير على ما صمته وتذكير اختياري.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#gem"/></svg></div><h3>حاسبة الزكاة</h3><p>أدخل أموالك وسعر غرام الذهب وتحسب لك النصاب والزكاة، وأرقامك لا تُحفظ ولا تغادر جهازك.</p></div>
+<div class="card rv"><div class="ico"><svg class="ic"><use href="#book"/></svg></div><h3>أدعية حسب الموقف</h3><p>أدعية مأثورة بمصادرها للمواقف اليومية بصفحة الكتاب، تُنسخ أو تُشارك كصورة بضغطة.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="whats-new">
+<div class="head rv"><div class="eyebrow">غدوتي 4.0.2</div><h2>ما الجديد في غدوتي؟</h2><p class="lead">ألوان أهدأ، خط واجهة أخف، وتباين أوضح للمواقيت.</p></div>
+<div class="grid">
+<div class="card rv"><h3>ألوان أهدأ للنهار والليل</h3><p>خلفية نهارية دافئة بلمسة زرقاء خفيفة، وكحلي هادئ في الليل مع ذهبي ناعم. التدرّجات أخف، ويشمل التغيير ثيم الحدائق أيضًا.</p></div>
+<div class="card rv"><h3>خط واجهة أخف</h3><p>خط عربي خفيف للواجهة والأزرار، مع بقاء خط القرآن وخيارات القراءة كما هي.</p></div>
+<div class="card rv"><h3>مواقيت أوضح</h3><p>كتابة أوضح على بطاقة المواقيت الغامقة، وعلامات الصلوات في مربّعات ناعمة الحواف. لا تغيير في حساب المواقيت أو جدولة الأذان.</p></div>
+<div class="card rv"><h3>القبلة والسبحة</h3><p>مركز البوصلة وحلقة السبحة باللون الأزرق الهادئ، مع الحفاظ على وظيفة الأداتين.</p></div>
+<div class="card rv"><h3>الكتاب والقرآن</h3><p>علامة الكتاب دائرية على طرف البطاقة، ورمز المصحف على الحامل يبقى مميّزًا عن رمز الكتاب.</p></div>
+<div class="card rv"><h3>الرئيسية والورد اليومي</h3><p>مسار أوضح للصلوات والأذكار، مع نصوص القراءة السريعة في الرئيسية، وروابط مباشرة لأذكار الوقت وسورة الكهف يوم الجمعة.</p></div>
+<div class="card rv"><h3>خطة الختمة والقراءة</h3><p>اختر ختمة على مهلك أو خلال شهر أو في رمضان، وارجع من الخطة مباشرة إلى القراءة. في الكتاب تستطيع وضع علامة على النص والرجوع إليها.</p></div>
+<div class="card rv"><h3>تنزيلات القرآن</h3><p>تظهر التنزيلات المتاحة دون اتصال للقارئ الصحيح، مع وصول أوضح إلى الاستماع والإعدادات.</p></div>
+<div class="card rv"><h3>نسخة احتياطية على جهازك</h3><p>انسخ إعداداتك وبعض اختياراتك المحفوظة، ثم استرجعها يدويًا من الإعدادات. لا تحتاج حسابًا.</p></div>
+<div class="card rv"><h3>شكل متناسق عبر التطبيق</h3><p>أيقونة غدوتي وشاشة البدء بطابع أزرق. تدرّجات أخف وأزرار أوضح في التهيئة والقرآن والأذان والكتاب والإعدادات.</p></div>
+</div></section>
+
+<section id="promo">
+<div class="head rv"><div class="eyebrow">شاهد غدوتي</div><h2>شاهد تغييرات غدوتي 4.0.2</h2></div>
+<div class="rv" style="max-width:520px;margin:18px auto 0;padding:0 20px">
+<div id="pv" style="position:relative;border-radius:24px;overflow:hidden;background:#f3e8c9;box-shadow:0 18px 50px rgba(0,0,0,.25);aspect-ratio:1/1;cursor:pointer">
+<video id="pvv" muted loop playsinline webkit-playsinline preload="auto" poster="media/ghadwati-poster-360.jpg?v=40020" aria-label="فيديو تعريفي بتطبيق غدوتي" style="display:block;width:100%;height:100%;object-fit:cover">
+<source src="media/ghadwati-promo-360.mp4?v=40020" type="video/mp4">
+</video>
+<button id="pvb" type="button" aria-label="تشغيل الفيديو" style="position:absolute;inset:0;margin:auto;width:84px;height:84px;border:0;border-radius:50%;background:rgba(8,50,59,.85);box-shadow:0 8px 28px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center;padding:0"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#f4e3b0"/></svg></button>
+<a id="pvl" href="media/ghadwati-promo-360.mp4?v=40020" hidden style="position:absolute;inset:auto 12px 12px 12px;text-align:center;background:rgba(23,45,67,.9);color:#f4e3b0;border-radius:14px;padding:10px 14px;font-size:15px;text-decoration:none">لو ما اشتغل الفيديو، افتحه من هنا</a>
+</div>
+</div>
+<script>
+(function(){var v=document.getElementById("pvv"),b=document.getElementById("pvb"),l=document.getElementById("pvl"),box=document.getElementById("pv");if(!v)return;
+var src="media/ghadwati-promo-360.mp4?v=40020",loaded=false,want=true;
+function sync(){b.style.display=v.paused?"grid":"none"}
+v.addEventListener("playing",sync);v.addEventListener("pause",sync);v.addEventListener("ended",sync);
+v.addEventListener("error",function(){l.hidden=false;b.style.display="grid"});
+function go(){var p;try{p=v.play()}catch(e){}if(p&&p.catch)p.catch(function(){sync()})}
+function load(){if(loaded)return;loaded=true;
+/* some hosts and phones fail to stream this file without range support, so load it fully and play from memory */
+if(window.fetch&&window.URL&&URL.createObjectURL){fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){v.src=URL.createObjectURL(bl);v.load();if(want)go()}).catch(function(){if(want)go()})}else{go()}}
+box.addEventListener("click",function(e){load();if(v.paused){want=true;go()}else{want=false;v.pause()}});
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();if(want&&loaded&&v.paused&&v.readyState>1)go()}else if(!v.paused){v.pause()}})},{threshold:.35,rootMargin:"300px 0px"}).observe(box)}else{load()}
+sync();
+})();
+</script>
+</section>
+
+<section class="band" id="shots">
+<div class="head rv"><div class="eyebrow">من داخل التطبيق</div><h2>لقطات من غدوتي</h2><p class="lead">اسحب لترى المزيد.</p></div>
+<div class="rail">
+<button class="nav p" aria-label="السابق">›</button><button class="nav n" aria-label="التالي">‹</button>
+<div class="shots" id="rail">
+<figure class="shot rv"><div class="phone"><img src="media/shots/home.webp?v=40020" width="540" height="1200" decoding="async" alt="الرئيسية: الصلاة القادمة وبطاقة القرآن" loading="lazy"></div><figcaption>الرئيسية: الصلاة القادمة والعدّ التنازلي</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/tools.webp?v=40020" width="540" height="1200" decoding="async" alt="كل الأقسام والأدوات في مكان واحد" loading="lazy"></div><figcaption>كل الأقسام والأدوات في مكان واحد</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/wird.webp?v=40020" width="540" height="1200" decoding="async" alt="نصوص القراءة السريعة على الرئيسية" loading="lazy"></div><figcaption>نصوص القراءة السريعة على الرئيسية</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/prayer.webp?v=40020" width="540" height="1200" decoding="async" alt="بطاقة مواقيت الصلاة والعدّ التنازلي" loading="lazy"></div><figcaption>بطاقة مواقيت الصلاة والعدّ التنازلي</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/rawatib.webp?v=40020" width="540" height="1200" decoding="async" alt="جدول سنن الرواتب والوتر لكل صلاة" loading="lazy"></div><figcaption>سنن الرواتب والوتر لكل صلاة</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/fasting.webp?v=40020" width="540" height="1200" decoding="async" alt="بطاقة صيام التطوع: الاثنين والخميس والأيام البيض" loading="lazy"></div><figcaption>صيام التطوّع: الاثنين والخميس والأيام البيض</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/quran.webp?v=40020" width="540" height="1200" decoding="async" alt="بطاقة القرآن: اختر سورة واستمع أو افتح المصحف" loading="lazy"></div><figcaption>بطاقة القرآن: اختر سورة واستمع أو افتح المصحف</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/quran-surahs.webp?v=40020" width="540" height="1200" decoding="async" alt="قائمة السور: الاسم وعدد الآيات ورقم أول صفحة" loading="lazy"></div><figcaption>قائمة السور: الاسم وعدد الآيات ورقم أول صفحة</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/quran-reciters.webp?v=40020" width="540" height="1200" decoding="async" alt="قائمة القرّاء القابلة للبحث" loading="lazy"></div><figcaption>قائمة القرّاء القابلة للبحث</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/quran-settings.webp?v=40020" width="540" height="1200" decoding="async" alt="إعدادات القرآن في صفحة واحدة" loading="lazy"></div><figcaption>إعدادات القرآن في صفحة واحدة</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/khatma.webp?v=40020" width="540" height="1200" decoding="async" alt="خطة الختمة والانتقال للقراءة" loading="lazy"></div><figcaption>خطة الختمة والانتقال للقراءة</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/quran-night.webp?v=40020" width="540" height="1200" decoding="async" alt="زر الشمس والقمر في الوضع الليلي" loading="lazy"></div><figcaption>زر الشمس والقمر في الوضع الليلي</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/quran-bookmarks.webp?v=40020" width="540" height="1200" decoding="async" alt="المصحف: علامات متعددة على الآيات وختمتي" loading="lazy"></div><figcaption>علامات متعددة على الآيات وختمتك</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/adhan.webp?v=40020" width="540" height="1200" decoding="async" alt="17 صوت أذان محلي مع معاينة وزر تغيير المؤذن" loading="lazy"></div><figcaption>17 صوت أذان مع معاينة وزر «تغيير»</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/iqama.webp?v=40020" width="540" height="1200" decoding="async" alt="تنبيه الإقامة بعد الأذان لكل صلاة بالدقائق" loading="lazy"></div><figcaption>تنبيه الإقامة لكل صلاة بالدقائق</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/book.webp?v=40020" width="540" height="1200" decoding="async" alt="كتاب «هذه غدوتي»: 13 قسماً و716 نصاً" loading="lazy"></div><figcaption>كتاب «هذه غدوتي»: 13 قسماً و716 نصاً</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/book-adhkar.webp?v=40020" width="540" height="1200" decoding="async" alt="الكتاب: أذكار بعدّاد ومصادر موثّقة" loading="lazy"></div><figcaption>الكتاب: أذكار بعدّاد ومصادر موثّقة</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/hisn.webp?v=40020" width="540" height="1200" decoding="async" alt="حصن المسلم: 18 قسماً و133 باباً" loading="lazy"></div><figcaption>حصن المسلم: 18 قسماً و133 باباً</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/hisn-chapter.webp?v=40020" width="540" height="1200" decoding="async" alt="باب من حصن المسلم مع عدّاد لكل ذكر" loading="lazy"></div><figcaption>عدّاد لكل ذكر يحفظ تقدمك</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/duas.webp?v=40020" width="540" height="1200" decoding="async" alt="أدعية حسب الموقف بمصادرها في صفحة الكتاب" loading="lazy"></div><figcaption>أدعية حسب الموقف بمصادرها</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/tasbih.webp?v=40020" width="540" height="1200" decoding="async" alt="السبحة الرقمية" loading="lazy"></div><figcaption>السبحة الرقمية</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/tasbih-history.webp?v=40020" width="540" height="1200" decoding="async" alt="سجل التسبيح لآخر 7 أيام" loading="lazy"></div><figcaption>سجل تسبيحك لآخر 7 أيام</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/names.webp?v=40020" width="540" height="1200" decoding="async" alt="أسماء الله الحسنى" loading="lazy"></div><figcaption>أسماء الله الحسنى</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/qibla.webp?v=40020" width="540" height="1200" decoding="async" alt="بوصلة القبلة" loading="lazy"></div><figcaption>بوصلة القبلة</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/themes-pairs.webp?v=40020" width="540" height="1200" decoding="async" alt="ثيمات بنسخة نهارية وليلية تتبدل تلقائياً" loading="lazy"></div><figcaption>لكل ثيم نسخة نهارية وليلية</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/themes-list.webp?v=40020" width="540" height="1200" decoding="async" alt="قائمة الثيمات الجاهزة" loading="lazy"></div><figcaption>ثيمات تنتقل ألوانها للودجات</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/fonts.webp?v=40020" width="540" height="1200" decoding="async" alt="اختر خط التطبيق" loading="lazy"></div><figcaption>خطوط عربية تختار منها</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/comfort.webp?v=40020" width="540" height="1200" decoding="async" alt="راحة القراءة: نظام الوقت والأرقام والحركة" loading="lazy"></div><figcaption>راحة القراءة: الأرقام ونظام الوقت</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/settings.webp?v=40020" width="540" height="1200" decoding="async" alt="الإعدادات: ملفك الشخصي والمظهر" loading="lazy"></div><figcaption>الإعدادات: ملفك والمظهر</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/backup.webp?v=40020" width="540" height="1200" decoding="async" alt="النسخ الاحتياطي والاسترجاع من الإعدادات" loading="lazy"></div><figcaption>النسخ الاحتياطي والاسترجاع من الإعدادات</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/zakat.webp?v=40020" width="540" height="1200" decoding="async" alt="حاسبة الزكاة في الإعدادات" loading="lazy"></div><figcaption>حاسبة الزكاة: أرقامك تبقى على جهازك</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/rate.webp?v=40020" width="540" height="1200" decoding="async" alt="قيّم التطبيق بنجومك" loading="lazy"></div><figcaption>قيّم التطبيق بنجومك</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/onboarding.webp?v=40020" width="540" height="1200" decoding="async" alt="التهيئة الأولى: خمس خطوات" loading="lazy"></div><figcaption>التهيئة الأولى: خمس خطوات</figcaption></figure>
+<figure class="shot rv"><div class="phone"><img src="media/shots/about.webp?v=40020" width="540" height="1200" decoding="async" alt="عن التطبيق وما الجديد في الإصدار" loading="lazy"></div><figcaption>عن التطبيق وما الجديد</figcaption></figure>
+</div></div>
+</section>
+
+<section class="split">
+<div class="pic rv"><img src="media/shots/quran-photo.webp?v=40020" width="1000" height="700" decoding="async" alt="القرآن الكريم في تطبيق غدوتي"></div>
+<div class="rv"><div class="eyebrow">القرآن</div><h2>رفيق القرآن</h2>
+<ul class="tick"><li>المصحف كاملاً برواية حفص عن عاصم مع الترجمة.</li><li>استمع لأكثر من 160 قارئاً، ويتوقف المشغّل عند الأذان تلقائياً.</li><li>يحفظ آخر موضع قرأته لتكمل منه.</li></ul></div>
+</section>
+
+<section class="split rev">
+<div class="pic tilt rv"><img src="media/shots/book-cover.webp?v=40020" width="600" height="800" decoding="async" alt="غلاف كتاب هذه غدوتي"></div>
+<div class="rv"><div class="eyebrow">الكتاب</div><h2>كتاب «هذه غدوتي»</h2>
+<p class="lead" style="margin-bottom:0">كتاب محمود كامل الشعراوي بين صفحات التطبيق: الأذكار والأدعية والأحاديث كاملة بمصادرها وأحكامها، وعدّاد لكل ذكر.</p>
+<blockquote class="quote">«حاجتك إلى الأذكار أعظم من حاجتك إلى الطعام والشراب»<small>من كلام ابن القيم رحمه الله</small></blockquote></div>
+</section>
+
+<section>
+<div class="priv rv"><div class="ico"><svg class="ic" style="width:32px;height:32px"><use href="#shield"/></svg></div>
+<div><h3>خصوصيتك محفوظة</h3><p>لا حسابات، ولا إعلانات، ولا إرسال لموقعك الدقيق. المواقيت ونص القرآن على جهازك، والإنترنت لصوت القرآن والأذان عند تشغيلهما، ولفحص وجود تحديث ومحتوى جديد عند فتح التطبيق (طلبات بسيطة لملفات على صفحة التحميل دون إرسال أي بيانات عنك). وإن اخترت إرسال تقييم أو ملاحظة من التطبيق فيصل المطوّر تقييمك ونصّ ملاحظتك والاسم الذي كتبته في ملفك الشخصي، ولا يُرسل شيء منها دون ضغطك على «إرسال». يجمع تطبيق الأندرويد عدّادات استخدام مجهولة (أي الصفحات تُفتح) لتحسين التطبيق، دون اسمك أو موقعك أو ما تقرؤه أو تسمعه، ودون معرّف الإعلانات، ويمكنك إيقافها من الإعدادات.</p></div></div>
+</section>
+
+<div class="dl rv" id="download">
+<h2>حمّل غدوتي الآن</h2>
+<p>لأجهزة أندرويد · الإصدار 4.0.2</p>
+<a class="btn" href="https://github.com/bim24str-cell/ghadwati-pages/releases/download/v4.0.2/Ghadwati-4.0.2.apk" download><svg class="ic"><use href="#down"/></svg>تنزيل ملف APK</a>
+<div class="steps">
+<div class="step"><b>1</b>حمّل الملف ثم افتحه من إشعار التنزيل أو من تطبيق الملفات.</div>
+<div class="step"><b>2</b>إن طلب منك أندرويد السماح بالتثبيت من هذا المصدر فوافق.</div>
+<div class="step"><b>3</b>اضغط تثبيت، ثم افتح غدوتي.</div>
+</div>
+<div class="note">قد يعرض أندرويد تنبيهاً لأن التطبيق من خارج متجر Play، وهذا أمر طبيعي.</div>
+</div>
+
+<div id="lb" role="dialog" aria-label="عرض الصورة"><button type="button" aria-label="إغلاق">×</button><img alt=""></div>
+<footer>غدوتي 4.0.2 · لأجهزة أندرويد · آخر تحديث 2026-12-25</footer>
+
+<script>
+document.documentElement.classList.add("js");
+var bar=document.getElementById("bar");
+function sc(){bar.classList.toggle("on",window.scrollY>60)}sc();addEventListener("scroll",sc,{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+var rail=document.getElementById("rail");
+document.querySelectorAll(".nav").forEach(function(b){b.addEventListener("click",function(){rail.scrollBy({left:(b.classList.contains("n")?-1:1)*(rail.clientWidth*.6),behavior:"smooth"})})});
+var lb=document.getElementById("lb"),lbi=lb.querySelector("img");
+function lbClose(){lb.classList.remove("on");document.body.style.overflow=""}
+document.querySelectorAll(".phone img,.pic img").forEach(function(im){im.addEventListener("click",function(){lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lb.classList.add("on");document.body.style.overflow="hidden"})});
+lb.addEventListener("click",lbClose);addEventListener("keydown",function(e){if(e.key==="Escape")lbClose()});
+</script>
+</body>
+</html>
