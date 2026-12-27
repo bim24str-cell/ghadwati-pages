@@ -123,6 +123,42 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:6px 20px 40px
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none;transition:none}.hero video{display:none}html{scroll-behavior:auto}.btn,.card{transition:none}}
+
+/* glass pass: same language as the app */
+:root{--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.42);--lit:inset 0 1px 0 rgba(255,255,255,.95);--drop:0 1px 2px rgba(24,41,68,.05),0 20px 36px -28px rgba(24,41,68,.45)}
+body{background:radial-gradient(120% 60% at 50% -10%,#fffdf7 0%,rgba(255,253,247,0) 60%),radial-gradient(90% 50% at 100% 0%,#f3ecdc 0%,rgba(243,236,220,0) 55%),linear-gradient(180deg,#f8f3e7 0%,#f4f0e6 45%,#eef1f7 100%);background-attachment:fixed}
+.card,.stat,.step,.priv,.quote,.phone{background:linear-gradient(180deg,var(--glass),var(--glass2));-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.8);box-shadow:var(--lit),var(--drop)}
+.card{border-radius:16px;padding:18px}
+.card:hover{transform:translateY(-3px);box-shadow:var(--lit),0 22px 40px -26px rgba(24,41,68,.5)}
+.stat{border-radius:14px;padding:14px 10px}
+.step{border-radius:12px;padding:12px 14px}
+.priv{border-radius:18px;padding:20px}
+.quote{border-radius:0 12px 12px 0;border-inline-start:3px solid var(--gold)}
+.phone{border-radius:30px;padding:7px;box-shadow:var(--lit),0 20px 40px -26px rgba(40,71,100,.45)}
+.phone img{border-radius:24px}
+.card .ico,.priv .ico{border-radius:13px;background:linear-gradient(180deg,rgba(176,138,78,.18),rgba(176,138,78,.10));box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.card .ico{width:44px;height:44px}
+.card .ico .ic{width:22px;height:22px}
+.priv .ico{width:54px;height:54px}
+.btn{border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px -14px rgba(217,179,98,.7);padding:11px 22px}
+.btn.sm{padding:7px 16px}
+.btn.ghost{background:rgba(255,255,255,.10);border:1px solid rgba(243,235,216,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(240,213,138,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);padding:3px 13px}
+.bar{background:rgba(252,249,242,.78);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.6)}
+section{padding:64px 20px}
+.grid{gap:14px}
+.stats{gap:10px}
+.dl{border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 22px 44px -30px rgba(40,71,100,.6)}
+ul.tick li::before{width:14px;height:14px}
+h2::after{height:2px;width:56px}
+
+
+.card,.stat,.step,.priv,.quote,.phone{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.58));border:1px solid rgba(24,41,68,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 1px 2px rgba(24,41,68,.04),0 22px 38px -30px rgba(24,41,68,.5)}
+.card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 24px 44px -28px rgba(24,41,68,.55)}
+.stat{border-color:rgba(24,41,68,.06)}
+.phone{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(247,242,230,.75));border:1px solid rgba(24,41,68,.08)}
+.card .ico,.priv .ico{background:linear-gradient(180deg,rgba(176,138,78,.20),rgba(176,138,78,.11));border:1px solid rgba(176,138,78,.22)}
+
 </style>
 </head>
 <body>
