@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>لوحة إدارة المحتوى — هذه غدوتي</title>
+<style>
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/IBMPlexSansArabic-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'PlexAr',system-ui,-apple-system,sans-serif;background:#eef2f7;color:#22324d;direction:rtl;padding:18px}
+.shell{max-width:1180px;margin:0 auto;background:linear-gradient(160deg,#fdfcf7,#f7f9f7);border:1px solid rgba(201,162,79,.28);border-radius:22px;box-shadow:0 20px 50px rgba(24,41,68,.12);overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(24,41,68,.08);background:#fffdf8;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,#e8cf9c,#c9a24f);display:grid;place-items:center;font-weight:700;color:#22324d}
+.brand h1{font-size:15px;font-weight:700}
+.brand span{font-size:11px;color:#77869a}
+.who{display:flex;align-items:center;gap:10px;font-size:12px;color:#4c5d73}
+.pill{border:1px solid rgba(31,111,92,.35);background:rgba(31,111,92,.10);color:#1f6f5c;border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:700}
+.pill.off{border-color:rgba(150,60,60,.3);background:rgba(150,60,60,.08);color:#8a3b3b}
+.tabs{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap}
+.tab{padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:#5b6b80;border:1px solid transparent;background:none;cursor:pointer;font-family:inherit}
+.tab.on{background:#fffdf7;border-color:rgba(201,162,79,.45);color:#22324d;box-shadow:0 4px 12px rgba(24,41,68,.06)}
+.body{display:grid;grid-template-columns:1fr 380px;gap:18px;padding:16px 20px 22px}
+@media(max-width:900px){.body{grid-template-columns:1fr}}
+.card{background:#fffdf9;border:1px solid rgba(24,41,68,.09);border-radius:16px;box-shadow:0 8px 22px rgba(24,41,68,.05)}
+.listhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(24,41,68,.07);gap:8px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;background:#f4f6fa;border:1px solid rgba(24,41,68,.08);border-radius:10px;padding:8px 12px;min-width:220px;font-size:12px;color:#22324d;font-family:inherit}
+.btn{border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:700;border:1px solid rgba(201,162,79,.5);background:#fffdf7;color:#22324d;cursor:pointer;font-family:inherit}
+.btn.gold{background:linear-gradient(150deg,#e8cf9c,#d3b271);border-color:rgba(201,162,79,.7)}
+.btn.ghost{border-color:rgba(24,41,68,.14);background:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:right;font-size:11px;color:#7c8a9c;font-weight:600;padding:10px 14px;border-bottom:1px solid rgba(24,41,68,.07)}
+td{padding:11px 14px;border-bottom:1px solid rgba(24,41,68,.05);vertical-align:top}
+td.s{color:#6a7a8e;font-size:11.5px}
+.tag{display:inline-block;border-radius:999px;background:rgba(31,111,92,.10);color:#1f6f5c;font-size:10.5px;padding:3px 9px;font-weight:700}
+.tag.gold{background:rgba(201,162,79,.16);color:#8a6a22}
+.acts{display:flex;gap:8px;justify-content:flex-end;font-size:11.5px}
+.acts button{background:none;border:none;color:#33475f;font-weight:700;cursor:pointer;font-family:inherit;padding:2px 4px}
+.acts button.del{color:#8a3b3b}
+.editor{padding:16px}
+.editor h3{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.editor p.sub{font-size:11px;color:#7c8a9c;margin-bottom:12px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:11px;color:#6a7a8e;font-weight:600;margin-bottom:5px}
+.inp,select,textarea{width:100%;border:1px solid rgba(24,41,68,.12);background:#fbfcfe;border-radius:10px;padding:9px 11px;font-size:12.5px;color:#22324d;font-family:inherit}
+textarea{min-height:110px;line-height:1.9}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot{display:flex;gap:8px;margin-top:8px}
+.hint{font-size:10.5px;color:#8a97a8;margin-top:10px;line-height:1.7}
+.note{display:flex;gap:8px;align-items:center;font-size:11px;color:#6a7a8e;padding:10px 14px;border-top:1px solid rgba(24,41,68,.07)}
+.center{padding:40px 20px;text-align:center}
+.center h2{font-size:16px;margin-bottom:8px}
+.center p{font-size:12.5px;color:#6a7a8e;margin-bottom:16px}
+.err{color:#8a3b3b;font-size:12px;margin-top:10px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">غ</div>
+      <div><h1>لوحة إدارة المحتوى</h1><span>هذه غدوتي · داخلية</span></div>
+    </div>
+    <div class="who">
+      <span id="status" class="pill off">غير متصل</span>
+      <span id="whoName">—</span>
+      <button id="signOut" class="btn ghost hidden">خروج</button>
+    </div>
+  </div>
+
+  <div id="gate" class="center">
+    <h2>دخول الإدارة</h2>
+    <p>سجّل بحساب جوجل الإداري للمتابعة.</p>
+    <button id="signIn" class="btn gold">تسجيل الدخول بحساب جوجل</button>
+    <div id="gateErr" class="err"></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-type="all">الكل</button>
+      <button class="tab" data-type="adhkar">أذكار</button>
+      <button class="tab" data-type="hadith">أحاديث</button>
+      <button class="tab" data-type="quote">اقتباسات</button>
+      <button class="tab" data-type="poetry">شعر</button>
+      <button class="tab" data-type="section">أقسام</button>
+      <button class="tab" data-type="override">تعديلات الكتاب</button>
+    </div>
+    <div class="body">
+      <div class="card">
+        <div class="listhead">
+          <input id="q" class="search" placeholder="ابحث في النصوص أو المصادر…">
+          <div style="display:flex;gap:8px">
+            <button id="reload" class="btn">تحديث</button>
+            <button id="add" class="btn gold">+ إضافة جديد</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th style="width:46%">النص / العنوان</th><th>النوع</th><th>المصدر</th><th>القسم</th><th style="text-align:left">إجراءات</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="5" class="s" style="padding:18px">جارٍ التحميل…</td></tr></tbody>
+        </table>
+        <div class="note"><span id="count">—</span></div>
+      </div>
+
+      <div class="card editor">
+        <h3 id="edTitle">إضافة عنصر</h3>
+        <p class="sub" id="edSub">—</p>
+        <div class="field"><label>النوع</label>
+          <select id="fType">
+            <option value="adhkar">ذكر</option>
+            <option value="hadith">حديث</option>
+            <option value="quote">اقتباس</option>
+            <option value="poetry">شعر</option>
+            <option value="section">قسم</option>
+            <option value="override">تعديل كتاب</option>
+          </select>
+        </div>
+        <div class="field"><label>العنوان (للأقسام)</label><input id="fTitle" class="inp" maxlength="60"></div>
+        <div class="field"><label>النص</label><textarea id="fText" maxlength="5000"></textarea></div>
+        <div class="two">
+          <div class="field"><label>القسم / الفصل</label><input id="fChapter" class="inp"></div>
+          <div class="field"><label>التكرار</label><input id="fRepeat" class="inp" type="number" min="0" value="0"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>الراوي</label><input id="fNarrator" class="inp"></div>
+          <div class="field"><label>المحدّث</label><input id="fMuhaddith" class="inp"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>المصدر</label><input id="fSource" class="inp"></div>
+          <div class="field"><label>الدرجة</label><input id="fGrade" class="inp"></div>
+        </div>
+        <div class="field"><label>هدف التعديل (override فقط)</label><input id="fTarget" class="inp" dir="ltr"></div>
+        <div class="field"><label>blocks (JSON، override فقط)</label><textarea id="fBlocks" dir="ltr" style="min-height:70px"></textarea></div>
+        <div class="foot">
+          <button id="save" class="btn gold">حفظ</button>
+          <button id="cancel" class="btn">إلغاء</button>
+        </div>
+        <p class="hint">الحفظ يكتب مباشرة في مجموعة <span dir="ltr">content</span> — التطبيق يقرأها عند الفتح التالي بلا تحديث إصدار.</p>
+        <div id="edErr" class="err"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence }
+  from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+/* filled from the Firebase web app config (project ghadwati) */
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBzA4lbyopUsXvxtNMZJYUaDqc_k929IzE',
+  authDomain: 'ghadwati.firebaseapp.com',
+  projectId: 'ghadwati',
+  appId: '1:599798154836:web:9c3d8887d10b26775d4fc1'
+};
+const OWNER_UID = 'uZ5ZUBbkEIV8LuH0ItwlB3a2Vuu2';
+const DB = 'https://firestore.googleapis.com/v1/projects/ghadwati/databases/(default)/documents/content';
+
+const app = initializeApp(FIREBASE_CONFIG);
+const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+const $ = id => document.getElementById(id);
+let items = [];
+let editing = null;
+let filterType = 'all';
+
+function val(d, k, t) { const f = (d.fields || {})[k]; return f ? (f[t] || '') : ''; }
+function toItem(d) {
+  return {
+    id: String(d.name || '').split('/').pop(),
+    type: val(d, 'type', 'stringValue'),
+    title: val(d, 'title', 'stringValue'),
+    text: val(d, 'text', 'stringValue'),
+    narrator: val(d, 'narrator', 'stringValue'),
+    muhaddith: val(d, 'muhaddith', 'stringValue'),
+    source: val(d, 'source', 'stringValue'),
+    grade: val(d, 'grade', 'stringValue'),
+    target: val(d, 'target', 'stringValue'),
+    blocks: val(d, 'blocks', 'stringValue'),
+    chapter: val(d, 'chapter', 'stringValue'),
+    hide: val(d, 'hide', 'stringValue') === '1',
+    repeat: Number(val(d, 'repeat', 'integerValue') || 0),
+    created: Number(val(d, 'created', 'integerValue') || 0)
+  };
+}
+function toFields(o) {
+  const f = {
+    type: { stringValue: o.type },
+    title: { stringValue: o.title || '' },
+    text: { stringValue: o.text || '' },
+    narrator: { stringValue: o.narrator || '' },
+    muhaddith: { stringValue: o.muhaddith || '' },
+    source: { stringValue: o.source || '' },
+    grade: { stringValue: o.grade || '' },
+    repeat: { integerValue: String(o.repeat > 1 ? o.repeat : 0) },
+    created: { integerValue: String(o.created || Date.now()) }
+  };
+  if (o.target) { f.target = { stringValue: o.target }; f.blocks = { stringValue: o.blocks || '' }; if (o.hide) f.hide = { stringValue: '1' }; }
+  if (o.chapter) f.chapter = { stringValue: o.chapter };
+  return { fields: f };
+}
+
+async function load() {
+  $('rows').innerHTML = '<tr><td colspan="5" class="s" style="padding:18px">جارٍ التحميل…</td></tr>';
+  const out = [];
+  let tok = '';
+  for (let i = 0; i < 8; i++) {
+    const r = await fetch(DB + '?pageSize=300' + (tok ? '&pageToken=' + encodeURIComponent(tok) : ''), { cache: 'no-store' });
+    if (!r.ok) throw new Error('read ' + r.status);
+    const j = await r.json();
+    (j.documents || []).forEach(d => out.push(toItem(d)));
+    tok = j.nextPageToken || '';
+    if (!tok) break;
+  }
+  items = out.sort((a, b) => (b.created || 0) - (a.created || 0));
+  render();
+}
+
+function render() {
+  const q = ($('q').value || '').trim();
+  const list = items.filter(it =>
+    (filterType === 'all' || it.type === filterType) &&
+    (!q || (it.text + ' ' + it.title + ' ' + it.source + ' ' + it.chapter).indexOf(q) > -1));
+  $('count').textContent = list.length + ' عنصرًا' + (filterType === 'all' ? '' : ' من نوع ' + filterType);
+  if (!list.length) { $('rows').innerHTML = '<tr><td colspan="5" class="s" style="padding:18px">ما في عناصر.</td></tr>'; return; }
+  $('rows').innerHTML = list.slice(0, 400).map(it => {
+    const label = it.type === 'section' ? (it.title || '(قسم)') : (it.text || it.title || '(فارغ)');
+    return '<tr data-id="' + it.id + '">' +
+      '<td>' + esc(label).slice(0, 90) + '</td>' +
+      '<td><span class="tag' + (it.type === 'section' || it.type === 'override' ? ' gold' : '') + '">' + esc(it.type) + '</span></td>' +
+      '<td class="s">' + esc(it.source || '—').slice(0, 30) + '</td>' +
+      '<td class="s">' + esc(it.chapter || '—').slice(0, 20) + '</td>' +
+      '<td class="acts"><button data-act="edit">تعديل</button><button data-act="del" class="del">حذف</button></td>' +
+      '</tr>';
+  }).join('');
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function fillForm(it) {
+  editing = it;
+  $('edTitle').textContent = it ? 'تعديل عنصر' : 'إضافة عنصر';
+  $('edSub').textContent = it ? ('المعرّف: ' + it.id) : 'عنصر جديد';
+  $('fType').value = it ? it.type : 'adhkar';
+  $('fTitle').value = it ? it.title : '';
+  $('fText').value = it ? it.text : '';
+  $('fChapter').value = it ? it.chapter : '';
+  $('fRepeat').value = it ? (it.repeat || 0) : 0;
+  $('fNarrator').value = it ? it.narrator : '';
+  $('fMuhaddith').value = it ? it.muhaddith : '';
+  $('fSource').value = it ? it.source : '';
+  $('fGrade').value = it ? it.grade : '';
+  $('fTarget').value = it ? it.target : '';
+  $('fBlocks').value = it ? it.blocks : '';
+  $('edErr').textContent = '';
+}
+
+async function save() {
+  const token = await auth.currentUser.getIdToken();
+  const o = {
+    type: $('fType').value,
+    title: $('fTitle').value.trim(),
+    text: $('fText').value.trim(),
+    chapter: $('fChapter').value.trim(),
+    repeat: Number($('fRepeat').value || 0),
+    narrator: $('fNarrator').value.trim(),
+    muhaddith: $('fMuhaddith').value.trim(),
+    source: $('fSource').value.trim(),
+    grade: $('fGrade').value.trim(),
+    target: $('fTarget').value.trim(),
+    blocks: $('fBlocks').value.trim(),
+    hide: false,
+    created: editing ? editing.created : Date.now()
+  };
+  if ((o.type === 'adhkar' || o.type === 'hadith' || o.type === 'quote' || o.type === 'poetry') && !o.text) { $('edErr').textContent = 'النص مطلوب.'; return; }
+  if (o.type === 'section' && !o.title) { $('edErr').textContent = 'عنوان القسم مطلوب.'; return; }
+  if (o.type === 'override' && !o.target) { $('edErr').textContent = 'هدف التعديل مطلوب.'; return; }
+  const body = JSON.stringify(toFields(o));
+  const url = editing
+    ? DB + '/' + encodeURIComponent(editing.id) + '?updateMask.fieldPaths=type&updateMask.fieldPaths=title&updateMask.fieldPaths=text&updateMask.fieldPaths=narrator&updateMask.fieldPaths=muhaddith&updateMask.fieldPaths=source&updateMask.fieldPaths=grade&updateMask.fieldPaths=repeat&updateMask.fieldPaths=created&updateMask.fieldPaths=target&updateMask.fieldPaths=blocks&updateMask.fieldPaths=chapter'
+    : DB;
+  const r = await fetch(url, { method: editing ? 'PATCH' : 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body });
+  if (!r.ok) { $('edErr').textContent = 'فشل الحفظ (' + r.status + ').'; return; }
+  fillForm(null);
+  await load();
+}
+async function del(id) {
+  if (!confirm('حذف العنصر نهائيًا؟')) return;
+  const token = await auth.currentUser.getIdToken();
+  const r = await fetch(DB + '/' + encodeURIComponent(id), { method: 'DELETE', headers: { authorization: 'Bearer ' + token } });
+  if (!r.ok) { alert('فشل الحذف (' + r.status + ')'); return; }
+  if (editing && editing.id === id) fillForm(null);
+  await load();
+}
+
+$('signIn').addEventListener('click', async () => {
+  try {
+    $('gateErr').textContent = '';
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (e) { $('gateErr').textContent = 'تعذّر الدخول: ' + (e.code || e.message); }
+});
+$('signOut').addEventListener('click', () => signOut(auth));
+$('reload').addEventListener('click', () => load().catch(e => { $('count').textContent = 'خطأ: ' + e.message; }));
+$('q').addEventListener('input', render);
+$('add').addEventListener('click', () => fillForm(null));
+$('cancel').addEventListener('click', () => fillForm(null));
+$('save').addEventListener('click', () => save().catch(e => { $('edErr').textContent = 'خطأ: ' + e.message; }));
+$('tabs').addEventListener('click', ev => {
+  const b = ev.target.closest('.tab'); if (!b) return;
+  [...document.querySelectorAll('.tab')].forEach(t => t.classList.toggle('on', t === b));
+  filterType = b.dataset.type; render();
+});
+$('rows').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const id = b.closest('tr').dataset.id;
+  if (b.dataset.act === 'del') return del(id);
+  const it = items.find(x => x.id === id); if (it) fillForm(it);
+});
+
+onAuthStateChanged(auth, async user => {
+  if (user && user.uid === OWNER_UID) {
+    $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); $('signOut').classList.remove('hidden');
+    $('status').textContent = '● متصل'; $('status').classList.remove('off');
+    $('whoName').textContent = user.displayName || user.email || '';
+    try { await load(); } catch (e) { $('count').textContent = 'خطأ بالقراءة: ' + e.message; }
+  } else {
+    $('app').classList.add('hidden'); $('gate').classList.remove('hidden');
+    $('status').textContent = 'غير متصل'; $('status').classList.add('off'); $('whoName').textContent = '—';
+    if (user) { $('gateErr').textContent = 'هذا الحساب غير مصرّح له بالكتابة.'; await signOut(auth); }
+  }
+});
+</script>
+</body>
+</html>
